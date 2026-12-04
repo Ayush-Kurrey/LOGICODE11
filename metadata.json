@@ -1,0 +1,6 @@
+{
+  "name": "LogiCode",
+  "description": "Learn coding at your own pace with hands-on courses, searchable concepts, a live code playground, mini-challenges, AI tutor, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

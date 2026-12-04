@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe3">
+<meta name="description" content="LogiCode: hands-on coding courses, searchable concepts, a live code playground, mini-challenges, and progress tracking.">
+<title>LogiCode — Learn Coding at Your Own Pace</title>
+<style>
+  :root{--bg:#f4efe3;--paper:#fffdf5;--ink:#25233a;--muted:#625d73;--line:#ded6c5;--orange:#ef7437;--dorange:#a94325;--pale:#fff0d7;--dark:#211f38;--green:#287b62;--red:#b4432d}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background-color:#f4efe3;background-image:radial-gradient(#d8cdb7 .7px,transparent .7px);background-size:18px 18px}
+  button,input,textarea,select{font:inherit}
+  button{cursor:pointer}
+  .app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+  .side{background:rgba(255,253,245,.95);border-right:1px solid var(--line);padding:24px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px;overflow:auto}
+  .brand{font-family:ui-monospace,Consolas,monospace;font-size:25px;font-weight:900;letter-spacing:-1.8px;padding:3px 11px 14px}
+  .brand span{background:linear-gradient(110deg,#f18a42,#d94f35);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlabel{color:#6f6a75;font-size:11px;letter-spacing:1.4px;padding:10px 12px 6px;font-weight:700}
+  .nav{display:grid;gap:5px}
+  .nav button{border:0;background:transparent;text-align:left;padding:10px 13px;border-radius:8px;color:#5f5a64;font-size:13.5px;transition:.2s}
+  .nav button:hover{transform:translateX(3px);background:#fff5ed;color:var(--dorange)}
+  .nav button.active{background:linear-gradient(100deg,#fff0e5,#fff8f1);color:var(--dorange);box-shadow:inset 3px 0 var(--orange),2px 2px 0 #ead5bf;font-weight:700}
+  .sidefoot{margin-top:auto;border-radius:16px;background:linear-gradient(145deg,#292638,#48405d);color:#fff;padding:16px;font-size:12.5px;line-height:1.5}
+  .sidefoot p{color:#ddd5ea;margin:6px 0 0}
+  main{padding:27px clamp(16px,3.5vw,48px);max-width:1600px;width:100%;margin:auto;min-width:0}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--muted);font-size:12.5px;gap:10px;flex-wrap:wrap}
+  .pill{background:var(--paper);border:1px solid var(--line);padding:6px 12px;border-radius:20px;color:var(--muted)}
+  h2{font-size:23px;letter-spacing:-.6px;margin:0 0 5px}
+  h3{font-size:16px;margin:0 0 7px}
+  .muted{color:var(--muted)}
+  .eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--dorange);letter-spacing:.6px;font-weight:700}
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:30px 34px;color:#fff;background:linear-gradient(112deg,#282638,#43344d 56%,#9b563b 130%);display:flex;justify-content:space-between;gap:15px;align-items:center;border:2px solid #211f38;box-shadow:7px 7px 0 #211f38}
+  .hero h1{font-size:clamp(26px,3vw,38px);line-height:1.18;max-width:600px;letter-spacing:-1.2px;margin:8px 0 10px}
+  .hero p{color:#ebe1d5;max-width:600px;margin:0 0 16px}
+  .hero .eyebrow{color:#f9b27c}
+  .hero .big{font-size:68px;color:#ffd09c;padding:0 22px}
+  .btn{border:2px solid #a94325;box-shadow:2px 2px 0 #7e321e;border-radius:8px;background:linear-gradient(120deg,#d9622c,#c24a28);color:#fff;padding:10px 15px;font-weight:700;font-size:13px;transition:.18s}
+  .btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:3px 3px 0 #7e321e;filter:saturate(1.08)}
+  .btn.alt{background:linear-gradient(120deg,#39364c,#242333);border-color:#211f38;box-shadow:2px 2px 0 #141322}
+  .btn.light{background:var(--paper);color:#3f3a44;border:1.5px solid var(--line);box-shadow:2px 2px 0 #d8cdbb}
+  .btn.light:hover:not(:disabled){box-shadow:3px 3px 0 #c9bc9f}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .search-input{width:100%;flex:1;min-width:200px;padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .search-input::placeholder{color:#8c8598}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px;margin:16px 0 26px}
+  .stat,.card,.unit,.track{background:var(--paper);border:1.5px solid #d8cdbb;border-radius:17px;padding:18px;box-shadow:3px 3px 0 #d8cdbb}
+  .stat small{color:var(--muted);font-size:12.5px}
+  .stat b{display:block;font-size:26px;letter-spacing:-.8px;font-family:ui-monospace,Consolas,monospace;margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card:hover,.track:hover,.unit:hover{border-color:#e2a77d}
+  .ico{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#fff0e5,#fce1d0);display:grid;place-items:center;font-size:20px}
+  .section{display:none}
+  .section.active{display:block;animation:in .24s ease both}
+  @keyframes in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 17px}
+  .head p{margin:2px 0;color:var(--muted);font-size:13.5px}
+  .trackgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .tracktop{display:flex;gap:12px;align-items:center}
+  .track p,.unit p{font-size:13.5px;color:var(--muted)}
+  .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .unit small{color:var(--dorange);font-weight:700;letter-spacing:.6px}
+  .unit-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .unit-actions button{font-size:12px;padding:8px 10px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;background:#e5f4ec;color:var(--green);padding:2px 8px;border-radius:10px;margin-left:6px}
+  .lesson,.quizwrap{max-width:900px}
+  .lesson li,.lesson p{color:#4d4752}
+  .lessonbox{background:linear-gradient(135deg,#fff7ef,#fffdfa);border:1px solid #f1dfcf;border-radius:15px;padding:8px 19px;margin:14px 0}
+  .mentor-note{background:#fff8eb;border-left:4px solid var(--orange);border-radius:10px;padding:12px 15px;margin:14px 0;font-size:13.5px;color:#4a4354}
+  .mentor-note b{color:var(--dorange)}
+  .notes-box{width:100%;min-height:92px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);resize:vertical;margin-top:6px}
+  .concept{padding:11px 0;border-bottom:1px solid #f1e5d8}
+  .concept:last-child{border:0}
+  .concept b{color:var(--dorange)}
+  .code-snippet{background:#211f38;color:#fff2d8;border-radius:12px;padding:13px 15px;font:13px/1.55 ui-monospace,Consolas,monospace;overflow:auto;margin:10px 0;white-space:pre}
+  .qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  .bar{height:8px;background:#f0e9e2;border-radius:9px;overflow:hidden;margin:10px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#f3a04d,#e65d35);transition:width .3s}
+  .question{font-size:20px;font-weight:700;line-height:1.45;margin:17px 0}
+  .answers{display:grid;gap:8px}
+  .answer{border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;padding:13px 14px;font-size:14px;transition:.16s}
+  .answer:hover:not(:disabled){border-color:var(--orange);background:#fff9f4;transform:translateX(3px)}
+  .answer.correct{border-color:#65a17f;background:#eef8f1;color:#1e4a37}
+  .answer.wrong{border-color:#d98b78;background:#fff2ee;color:#7a2a1a}
+  .answer:disabled{color:inherit}
+  .feedback{min-height:44px;font-size:13.5px;margin:12px 0;color:var(--muted)}
+  .actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+  .flash{width:100%;min-height:210px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 85% 15%,#ffe3ca,transparent 30%),linear-gradient(135deg,#fff8f1,#fffefa);border:1px solid #f0dfd1;border-radius:18px;padding:25px;font-size:21px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .flash small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:9px}
+  .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .thumb{height:110px;background:linear-gradient(135deg,#eee8fb,#ffe7d4);border-radius:13px;display:grid;place-items:center;font-size:30px;color:#c25a2c;margin-bottom:10px}
+  .video p{font-size:13.5px;color:var(--muted)}
+  .video a{color:var(--dorange);font-weight:700;text-decoration:none;font-size:13px}
+  .workspace{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+  .editor{width:100%;min-height:290px;background:#211f38;color:#fff2d8;border:2px solid #554a70;border-radius:13px;padding:13px;font:13px/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+  .output{background:#f5f1eb;border:1px solid var(--line);padding:10px;border-radius:12px;min-height:60px;max-height:160px;overflow:auto;margin-top:9px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  .output .log-err{color:var(--red);font-weight:700}
+  .output .log-warn{color:#9a5b13}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 10px;font-size:12px;color:var(--muted)}
+  .chip:hover{border-color:var(--orange);color:var(--dorange)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted)}
+  .prog{height:8px;background:#f0e9e2;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,#4aa883,#2f7a5c);transition:width .25s}
+  .retro-tag{display:inline-block;padding:4px 9px;border:1px dashed currentColor;border-radius:6px;font:700 11px ui-monospace,monospace;letter-spacing:.6px}
+  .challenge-editor{width:100%;min-height:230px;background:#211f38;color:#fff2d8;border:2px solid #554a70;border-radius:10px;padding:14px;font:13px/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+  .challenge-result{padding:13px;border-radius:10px;background:#f2eee5;border:1px solid var(--line);margin-top:10px;min-height:56px;white-space:pre-wrap;font-size:13.5px}
+  .challenge-result.good{background:#e9f6ed;border-color:#83b99a;color:#20583c}
+  .challenge-result.bad{background:#fff0eb;border-color:#d99b88;color:#7b2d20}
+  .cert-paper{max-width:850px;margin:12px auto;background:#fffdf5;border:8px double #b66b37;padding:34px;text-align:center;box-shadow:5px 5px 0 #d8cdbb}
+  .cert-paper h2{font:900 clamp(25px,4vw,42px) Georgia,serif;color:#28243d;margin:18px 0}
+  .cert-paper .seal{width:76px;height:76px;border:3px solid #b66b37;border-radius:50%;display:grid;place-items:center;margin:18px auto;font-size:32px;color:#b66b37}
+  .search-results{margin-top:12px;display:grid;gap:8px}
+  .search-hit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  footer{text-align:center;color:#6f6a75;font-size:12px;padding:30px}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d9622c;outline-offset:3px}
+  .sr{position:absolute;left:-9999px}
+  @media(max-width:950px){.app{grid-template-columns:1fr}.side{position:static;height:auto;padding:12px;display:block;border-right:0;border-bottom:1px solid var(--line)}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}}
+  @media(max-width:650px){main{padding:14px 12px}.hero{padding:22px;flex-direction:column;align-items:start}.hero .big{display:none}.grid,.trackgrid,.units,.video-grid,.workspace{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.unit-actions button{flex:1}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media print{.side,.top,footer,#certificates .head,#certificates > .card,.cert-print-btn{display:none!important}body{background:#fff!important}main{padding:0!important;max-width:none!important}.cert-paper{box-shadow:none!important;margin:0!important;max-width:none!important;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="sr" href="#content">Skip to content</a>
+<div class="app">
+<aside class="side">
+  <div class="brand">Logi<span>Code</span></div>
+  <div class="navlabel">YOUR NOTEBOOK</div>
+  <nav class="nav" aria-label="Main">
+    <button data-page="home">⌂ Home</button>
+    <button data-page="courses">▤ Courses</button>
+    <button data-page="lesson">▣ Lesson Room</button>
+    <button data-page="quiz">✓ Quick Check</button>
+    <button data-page="flash">▧ Flashcards</button>
+    <button data-page="videos">▶ Video Picks</button>
+    <button data-page="studio">⌘ Playground</button>
+    <button data-page="challenges">★ Mini-Challenges</button>
+    <button data-page="certificates">🏆 Milestone</button>
+    <button data-page="progress">◷ Your Progress</button>
+  </nav>
+  <div class="sidefoot">
+    <b>Take your time.</b>
+    <p id="sideStats"></p>
+  </div>
+</aside>
+
+<main id="content">
+<div class="top">
+  <span>LogiCode / <b id="crumb">Home</b></span>
+  <span class="pill">● Saved right here in your browser</span>
+</div>
+
+<section id="home" class="section">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" id="greetingEyebrow">Welcome in</div>
+      <h1 id="heroTitle">Ready to tinker with some code today?</h1>
+      <p>No rushing, no fluff. Pick up HTML, Python, Data Science, JavaScript, Git, or Prompting at your own pace—with runnable examples, plain-English notes, and small challenges you can actually finish.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="show('courses')">Browse all courses →</button>
+        <button class="btn light" id="contBtn" onclick="continueLast()" hidden>Pick up where you left off</button>
+      </div>
+    </div>
+    <div class="big" aria-hidden="true">⌘</div>
+  </div>
+  <div class="stats" id="homeStats"></div>
+  <div class="card" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <b>Make this space yours</b>
+      <p class="muted" style="margin:2px 0 0;font-size:13px">Add your name for a friendlier welcome (and for your completion certificate later).</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label for="homeName" class="sr">Your name</label>
+      <input id="homeName" class="search-input" style="max-width:220px" placeholder="What should we call you?" oninput="saveLearnerName(this.value)">
+    </div>
+  </div>
+  <div class="head"><div><h2>Pick a track to explore</h2><p>Start from scratch or jump straight into whatever you're curious about.</p></div></div>
+  <div class="grid" id="homeTracks"></div>
+</section>
+
+<section id="courses" class="section">
+  <div class="head"><div><div class="eyebrow">Everything in one place</div><h2>All learning tracks</h2><p>Click a track to see its lessons, or search any idea across the whole curriculum.</p></div></div>
+  <div class="card" style="margin-bottom:16px">
+    <label for="conceptSearch" class="sr">Search concepts</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="conceptSearch" class="search-input" placeholder="Look up anything (e.g. flexbox, groupby, specificity, fetch)…" oninput="searchConcepts()">
+      <button class="btn light" onclick="$('conceptSearch').value='';searchConcepts()">Clear</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+  <div id="trackList" class="trackgrid"></div>
+  <div id="unitArea" style="margin-top:20px"></div>
+</section>
+
+<section id="lesson" class="section">
+  <div class="head"><div><div class="eyebrow">Reading room</div><h2 id="lessonTitle">Pick a lesson first</h2><p id="lessonSub">Choose any course from the Courses tab to open it here.</p></div><button class="btn light" onclick="show('courses')">← Back to courses</button></div>
+  <div class="card lesson" id="lessonBody">Open any course to start reading.</div>
+  <div class="actions" style="max-width:900px;margin-top:12px">
+    <button class="btn" onclick="startQuiz()">Test yourself with a quiz →</button>
+    <button class="btn alt" onclick="startFlash()">Review with flashcards</button>
+  </div>
+</section>
+
+<section id="quiz" class="section">
+  <div class="head"><div><div class="eyebrow">Quick check-in</div><h2 id="quizTitle">Course Quiz</h2><p>Questions shuffle every time · press 1–4 to pick an answer · we save your best score.</p></div><span class="pill" id="quizBest">Best: —</span></div>
+  <div class="card quizwrap">
+    <div class="qtop"><span id="qProgress"></span><span id="qScore"></span></div>
+    <div class="bar"><i id="qBar" style="width:0"></i></div>
+    <div class="question" id="qText">Pick a course first, then hop back here.</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions"><button class="btn light" onclick="startQuiz()">Start fresh</button><button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button></div>
+  </div>
+</section>
+
+<section id="flash" class="section">
+  <div class="head"><div><div class="eyebrow">Memory cards</div><h2 id="flashTitle">Course Flashcards</h2><p>Tap the card to flip it. Anything that feels shaky goes back in the pile; the rest stays marked as known.</p></div><span class="pill" id="flashCount">—</span></div>
+  <div class="card" style="max-width:850px">
+    <button class="flash" id="flashCard" onclick="flipFlash()" aria-live="polite">Pick a course to load its cards</button>
+    <div class="actions" style="margin-top:13px">
+      <button class="btn light" id="againBtn" onclick="rate(false)" disabled>↺ Still learning</button>
+      <button class="btn" onclick="flipFlash()">Flip card</button>
+      <button class="btn" id="gotBtn" style="background:var(--green);border-color:#1b5c48;box-shadow:2px 2px 0 #144335" onclick="rate(true)" disabled>✓ Got it</button>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-bottom:0"><span id="knownInfo"></span> <button class="btn light" style="padding:3px 8px;font-size:11px" onclick="resetKnown()">Shuffle all back in</button></p>
+  </div>
+</section>
+
+<section id="videos" class="section">
+  <div class="head"><div><div class="eyebrow">Watch &amp; listen</div><h2>Helpful Video Picks</h2><p>Sometimes seeing someone else explain it makes everything click. Each link opens a fresh YouTube search for that topic.</p></div></div>
+  <div id="videoList" class="video-grid"></div>
+</section>
+
+<section id="studio" class="section">
+  <div class="head"><div><div class="eyebrow">Sandbox</div><h2>Code Playground</h2><p>Tinker freely—break things on purpose, watch what happens, and fix them again. Python downloads on your first run; HTML/CSS/JS runs right away. (Tab indents, Esc leaves the box.)</p></div></div>
+  <div class="workspace">
+    <div class="card">
+      <h3>index.html</h3>
+      <label class="sr" for="editor">HTML editor</label>
+      <textarea id="editor" class="editor" spellcheck="false"><!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>My page</title>
+<style>body{font-family:sans-serif;padding:1rem}button{padding:.5rem 1rem}</style></head>
+<body>
+  <h1>Hello, LogiCode!</h1>
+  <p>I am learning HTML.</p>
+  <button onclick="document.querySelector('p').textContent='It works!';console.log('Button clicked!')">Try me</button>
+</body>
+</html></textarea>
+      <div class="actions" style="margin-top:9px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" onclick="runCode()">▶ Run HTML</button>
+          <button class="btn light" onclick="checkCode()">Spot missing tags</button>
+        </div>
+        <button class="btn light" onclick="resetStudioHtml()">Reset</button>
+      </div>
+      <div id="codeStatus" class="muted" style="font-size:13px;margin-top:8px" role="status"></div>
+    </div>
+    <div class="card">
+      <h3>Live preview &amp; console</h3>
+      <iframe id="preview" title="HTML preview" sandbox="allow-scripts" style="width:100%;height:260px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
+      <div class="actions" style="margin-top:8px"><small class="muted"><b>Console output</b></small><button class="btn light" style="padding:3px 8px;font-size:11px" onclick="$('htmlConsole').textContent='(console cleared)'">Clear</button></div>
+      <div class="output" id="htmlConsole" role="status">(console logs and JS errors will show up here)</div>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="card">
+      <h3>main.py</h3>
+      <label class="sr" for="pyEditor">Python editor</label>
+      <textarea id="pyEditor" class="editor" spellcheck="false">names = ["Asha", "Ben", "Chen"]
+for i, n in enumerate(names, 1):
+    print(i, "Hello,", n)</textarea>
+      <div class="actions" style="margin-top:9px">
+        <button class="btn" id="pyRun" onclick="runPy()">▶ Run Python</button>
+        <button class="btn light" onclick="resetStudioPy()">Reset</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Python output</h3>
+      <div class="output" id="pyOut" role="status" style="min-height:290px;max-height:330px">Hit Run Python whenever you're ready. (First run takes a few seconds to grab the Python engine.)</div>
+    </div>
+  </div>
+</section>
+
+<section id="challenges" class="section">
+  <div class="head"><div><div class="eyebrow">Practice by building</div><h2>Mini-Challenges</h2><p>Reading gets you started; writing code makes it stick. Try a small prompt and run the checks whenever you want.</p></div><span class="retro-tag">HANDS-ON</span></div>
+  <div class="grid">
+    <div class="card">
+      <label for="challengePick"><b>Pick a challenge</b></label>
+      <select id="challengePick" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:9px;margin:8px 0;background:#fff" onchange="loadChallenge()"></select>
+      <h3 id="challengeName">Challenge</h3>
+      <p id="challengeBrief" class="muted"></p>
+      <div class="retro-tag" id="challengeLevel">LEVEL 1</div>
+      <p id="challengeHint" class="muted" style="font-size:13px"></p>
+    </div>
+    <div class="card">
+      <h3>How it's going</h3>
+      <div class="stat"><small>Current challenge checks</small><b id="challengeScore">—</b></div>
+      <p class="muted" id="challengeProgress" style="margin-top:10px">Finish challenges to collect XP.</p>
+      <div class="prog"><i id="challengeBar" style="width:0%"></i></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="head"><div><h3 id="challengeEditorTitle">Your solution</h3><p class="muted">Play around with the starter code below, then run the checks. (Tab indents, Esc leaves the editor.)</p></div><button class="btn light" onclick="resetChallenge()">Start over</button></div>
+    <textarea id="challengeEditor" class="challenge-editor" spellcheck="false" aria-label="Challenge code editor"></textarea>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn" id="challengeRunBtn" onclick="checkChallenge()">▶ Check my code</button>
+      <button class="btn light" onclick="showHint()">Nudge me (hint)</button>
+    </div>
+    <div id="challengeFeedback" class="challenge-result" role="status" aria-live="polite">Your test results will show up here.</div>
+  </div>
+</section>
+
+<section id="certificates" class="section">
+  <div class="head"><div><div class="eyebrow">Personal milestone</div><h2>Your Certificate</h2><p>Score 80% or higher on every course quiz across the tracks to unlock a printable certificate of completion.</p></div><span class="retro-tag">KEEPSAKE</span></div>
+  <div class="card">
+    <h3>Your details &amp; progress</h3>
+    <p class="muted">This certificate is a personal keepsake generated from your saved quiz scores on this device (not an external accredited degree—just genuine proof of the work you put in).</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px">
+      <label for="certName"><b>Name on certificate:</b></label>
+      <input id="certName" class="search-input" style="max-width:300px" placeholder="Your name" oninput="saveLearnerName(this.value)">
+    </div>
+    <div id="certificateList"></div>
+  </div>
+  <div id="certificatePreview" style="margin-top:16px"></div>
+</section>
+
+<section id="progress" class="section">
+  <div class="head"><div><div class="eyebrow">Your notebook record</div><h2>Progress &amp; Backup</h2><p>Everything you've opened, quizzed, noted down, and solved lives in this browser.</p></div></div>
+  <div class="stats" id="progStats"></div>
+  <div class="card"><h3>By learning track</h3><div id="trackProg"></div></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Quiz history &amp; backup</h3>
+    <div id="scoreTable" class="muted">Take a quiz whenever you're ready—your best scores will land here.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn light" onclick="exportProgress()">Save backup (.json)</button>
+      <button class="btn light" onclick="$('importFile').click()">Restore backup</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importProgress(event)">
+      <button class="btn light" onclick="resetProgress()">Clear all local progress</button>
+    </div>
+  </div>
+</section>
+
+<footer>LogiCode · Built for curious minds. Take it one small step at a time.</footer>
+</main>
+</div>
+
+<script>
+const C=(n,d,t)=>({n,d,c:t.trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i).trim(),l.slice(i+1).trim()]})});
+const tracks=[
+{id:'html',name:'HTML & Web Foundations',icon:'🌐',desc:'Build accessible, structured and modern web pages.',tip:'Don’t worry about memorising every tag—even people who build websites for a living look them up every week. Focus on what each piece means.',practice:'Open the Playground and build a tiny page using at least one idea from this lesson. Run it, then break a tag on purpose and click "Spot missing tags" to see how it catches mistakes.',courses:[
+C('HTML Document Structure','Understand elements, tags, attributes, head, body and semantic page structure.',`\ndoctype|Declaration at the top of the page, <!doctype html>, that tells browsers to use modern standards mode.\nhtml element|The root element that wraps the whole page; set lang="en" on it.\nhead and body|The head holds metadata for the browser; the body holds the content people see.\ntitle and metadata|The title sets the tab text; meta tags describe the charset, viewport and description.\nelements and tags|An element is an opening tag, content and a closing tag, such as <p>Hi</p>.\nattributes|Name-value pairs in an opening tag, such as href or class, that configure the element.\nnesting|Placing elements inside others so every child closes before its parent.\ncomments|Notes written as <!-- ... --> that the browser ignores.`),
+C('Text, Links & Lists','Create readable content with headings, paragraphs, links and lists.',`\nheadings|h1 to h6 define the page outline; use one h1 and do not skip levels.\nparagraphs|The p element groups a block of related text.\nemphasis|em marks stress and strong marks importance, rather than just italic or bold looks.\nanchor links|The a element with an href attribute creates a hyperlink.\nabsolute and relative URLs|Absolute URLs include the full address; relative URLs are resolved from the current page's location.\nordered lists|ol shows items where sequence matters, numbered by default.\nunordered lists|ul shows bulleted items where order does not matter.\ndescription lists|dl pairs terms (dt) with descriptions (dd).`),
+C('Images, Audio & Video','Add media responsibly with alternative text, controls and descriptions.',`\nimg element|Embeds an image using the src attribute; it is a void element with no closing tag.\nalt text|A text alternative that screen readers read and browsers show if the image fails to load.\nimage formats|JPEG suits photos, PNG suits transparency, SVG scales vector graphics, and WebP or AVIF compress efficiently.\nresponsive images|srcset and sizes let the browser choose the best image file for the screen.\naudio element|Plays sound; add the controls attribute so users can operate it.\nvideo element|Plays video with optional controls, a poster image and multiple source formats.\ncaptions|Text tracks added with the track element so video is usable without sound.\nfigure and figcaption|figure wraps self-contained media and figcaption gives it a visible caption.`),
+C('Tables & Forms','Represent tabular data and collect input with well-labelled controls.',`\ntable structure|Tables use table, tr rows and td cells; thead, tbody and tfoot group the rows.\ntable headers|th cells label rows or columns; the scope attribute tells assistive technology which.\ncaption|The caption element gives a table an accessible title.\nform element|Wraps controls and defines where and how data is sent using action and method.\nlabel element|Links text to a control with for and id, so clicking it focuses the field and screen readers announce it.\ninput types|The type attribute (text, email, number, date, checkbox) sets the control and the mobile keyboard.\nselect and textarea|select offers a dropdown list of options; textarea accepts multi-line text.\nvalidation attributes|required, min, max, pattern and maxlength let the browser check input before submission.`),
+C('Semantic HTML & Accessibility','Use meaningful landmarks and accessible patterns for all users.',`\nheader and footer|Introductory and closing content for a page or a section.\nnav and main|nav holds major navigation links; main holds the unique central content, once per page.\narticle and section|article is self-contained content; section groups related content under a heading.\nbutton versus link|Use a link to go somewhere and a button to perform an action.\nlandmarks|Regions such as header, nav, main and footer that let assistive technology users jump around.\nkeyboard access|Every interactive control must be reachable and usable with Tab, Enter and Space, with a visible focus style.\naccessible names|The text a screen reader announces for a control, taken from its label, content or aria-label.\nARIA basics|Attributes that add semantics when native HTML cannot; the first rule is to use a native element if one exists.`),
+C('CSS Fundamentals','Style pages with selectors, the cascade, box model, typography and colour.',`\nCSS rules|A selector plus a block of property: value declarations.\nselectors|Patterns that choose elements: type, .class, #id, attribute and pseudo-class selectors.\nspecificity|The scoring that decides which rule wins; ids beat classes, which beat element selectors.\ncascade|The algorithm that combines origin, specificity and source order to resolve conflicting rules.\nbox model|Every element is content plus padding, border and margin.\nmargin and padding|Padding is space inside the border; margin is space outside it.\ntypography|Properties such as font-family, font-size, line-height and letter-spacing that control text.\ncolour and contrast|Text needs enough contrast with its background; WCAG AA asks for at least 4.5:1 for normal text.`),
+C('Responsive Layouts','Create flexible interfaces using Flexbox, Grid, media queries and relative units.',`\nviewport meta|The meta viewport tag makes mobile browsers use the device width instead of a zoomed-out desktop width.\nrelative units|em, rem, %, vw and vh scale with context rather than staying fixed like pixels.\nmedia queries|@media rules apply CSS only when conditions such as screen width are met.\nflex container|display:flex lays out children in a row or column along one axis.\nflex alignment|justify-content aligns along the main axis and align-items along the cross axis.\ngrid columns|grid-template-columns defines column tracks for two-dimensional layouts.\nresponsive images|max-width:100% with height:auto stops images overflowing their container.\nmobile-first design|Write base styles for small screens, then add min-width media queries for larger ones.`),
+C('JavaScript & DOM Basics','Add interaction by selecting elements, handling events and updating content.',`\nscript element|Loads JavaScript inline or from src; defer runs it after the HTML has been parsed.\nvariables|let and const name values; prefer const unless the value must change.\nfunctions|Reusable blocks of code defined with function or arrow syntax and called by name.\nDOM selection|querySelector and getElementById find elements on the page.\ntextContent|A property that reads or sets an element's text safely, without parsing HTML.\nevent listeners|addEventListener runs a function when events such as click or input occur.\nconditionals|if/else statements run code depending on whether a condition is true.\narrays and objects|Arrays hold ordered lists; objects hold named properties as key-value pairs.`)]},
+{id:'python',name:'Python Programming',icon:'🐍',desc:'Learn Python from first principles to practical projects.',tip:'Try guessing what a short Python snippet will print before hitting Run. Getting surprised by an output is one of the fastest ways to really learn how code thinks.',practice:'Open the Playground, switch to main.py and write a tiny script using two concepts from this lesson. Guess what it will print before you run it.',courses:[
+C('Python Foundations','Start with syntax, variables, data types, input, output and operators.',`\nprint function|Outputs values to the screen, for example print("Hi").\ncomments|Lines starting with # that Python ignores, used to explain code.\nvariables|Names bound to values with =, for example age = 12.\nstrings|Text values written in quotes, such as "hello".\nintegers and floats|An int is a whole number; a float is a number with a decimal point.\nbooleans|True or False values used in decisions.\ninput function|Reads text typed by the user and always returns a string.\ntype conversion|Changing types with int(), float() or str(), for example int("5").`),
+C('Conditions & Logic','Make decisions using comparisons, boolean logic and if/elif/else.',`\nif statement|Runs an indented block only when its condition is True.\nelse clause|Runs when the if condition (and any elif) is False.\nelif clause|Checks another condition when the earlier ones failed.\ncomparison operators|==, !=, <, >, <= and >= compare values and return a boolean.\nand operator|True only if both conditions are True.\nor operator|True if at least one condition is True.\nnot operator|Reverses a boolean value.\ntruthiness|Values such as 0, "", [] and None count as False in conditions; most others count as True.`),
+C('Loops & Iteration','Repeat work with for and while loops, ranges and loop control.',`\nfor loop|Repeats once for each item in a sequence.\nwhile loop|Repeats as long as its condition stays True.\nrange function|Generates a sequence of numbers; range(5) gives 0 to 4.\niteration|One pass through a loop body, or the process of stepping through items.\nbreak|Exits the nearest loop immediately.\ncontinue|Skips the rest of the current iteration and moves to the next one.\nnested loops|A loop inside another loop; the inner one runs fully for each pass of the outer one.\nenumerate|Yields (index, item) pairs while looping.`),
+C('Collections','Store and organise information with lists, tuples, sets and dictionaries.',`\nlists|Ordered, changeable sequences written with square brackets.\nindexing|Accessing an item by position, starting at 0; -1 is the last item.\nslicing|Taking part of a sequence with start:stop, for example items[1:3].\ntuples|Ordered sequences that cannot be changed after creation.\nsets|Unordered collections of unique values.\ndictionaries|Key-value mappings written with braces and looked up by key.\nmembership tests|The in operator checks whether a value is present.\ncomprehensions|Compact syntax for building a list, such as [x*2 for x in nums].`),
+C('Functions & Modules','Write reusable functions and understand parameters, return values and imports.',`\ndef keyword|Starts a function definition.\nparameters|Names in the function definition that receive values.\narguments|The actual values passed in when a function is called.\nreturn statement|Sends a value back to the caller and ends the function.\ndefault parameters|Parameters with fallback values, for example def f(x=1).\nscope|Where a name is visible; variables created inside a function are local to it.\nimport|Loads a module so its names can be used.\nstandard library|Modules that ship with Python, such as math, random and json.`),
+C('Files & Error Handling','Read and write files safely and handle expected runtime errors.',`\nopen function|Opens a file and returns a file object.\nread method|Returns the file content as a string.\nwrite method|Writes a string to a file opened in a write mode.\nwith statement|Closes the file automatically, even if an error occurs.\nfile modes|"r" reads, "w" overwrites and "a" appends.\ntry block|Holds code that might raise an exception.\nexcept block|Handles a specific exception, for example except ValueError.\nfinally block|Runs whether or not an exception occurred, for cleanup.`),
+C('Object-Oriented Python','Model related data and behaviour with classes, objects and inheritance.',`\nclass definition|A blueprint for objects, started with the class keyword.\nobject instance|A specific object created from a class.\n__init__|The method that runs when an object is created and sets its starting state.\nself|The first parameter of a method, referring to the current object.\nattributes|Variables stored on an object, such as self.name.\nmethods|Functions defined inside a class that act on its objects.\ninheritance|A child class reuses and extends a parent class.\nencapsulation|Keeping data and behaviour together and limiting outside access, often with a leading underscore by convention.`),
+C('Python Projects & Tools','Organise projects, test code, use packages and debug common problems.',`\nvirtual environments|Isolated Python installs per project so dependencies do not clash.\npip|Python's package installer, for example pip install requests.\nmodules and packages|A module is a .py file; a package is a folder of modules.\ndebugging|Finding and fixing faults by reading tracebacks, printing values or using a debugger.\nassertions|assert statements that fail when a condition you expect is false.\nunit tests|Small automated checks of one function or class, for example with unittest or pytest.\nJSON|A text format for structured data, handled by the json module.\nAPI requests|Fetching data from web services, often with the requests library.`)]},
+{id:'ds',name:'Data Science',icon:'📊',desc:'Turn raw data into clear evidence, insights and predictions.',tip:'Most real data work isn’t fancy maths—it’s asking a sharp question and patiently cleaning messy rows until the numbers actually tell the truth.',practice:'Think of a small dataset you care about (movies, step counts, expenses). Write down one question you’d ask it and what messy details you’d need to clean up first.',courses:[
+C('Data Science Foundations','Explore the data science workflow, questions, data sources and responsible practice.',`\ndata science|Using data, statistics and computing to answer questions and support decisions.\ndata lifecycle|The stages: ask, collect, clean, explore, model, communicate and monitor.\npopulation|The entire group you want to understand.\nsample|A subset of the population that is actually measured.\nstructured data|Data in fixed rows and columns, such as a spreadsheet.\nunstructured data|Data without a fixed schema, such as text, images or audio.\ndata source|Where data comes from: databases, APIs, surveys, sensors or files.\ndata ethics|Principles such as consent, privacy, fairness and transparency in using data.`),
+C('Data Types & Collection','Understand categorical, numerical, discrete and continuous data and sampling.',`\ncategorical data|Values that are labels or groups, such as colour.\nnumerical data|Values that are measured or counted numbers.\ndiscrete data|Numbers that can only take separate values, such as the number of children.\ncontinuous data|Numbers that can take any value in a range, such as height.\nnominal scale|Categories with no natural order, such as blood type.\nordinal scale|Categories with a meaningful order but unequal gaps, such as satisfaction ratings.\nsurvey|A method of collecting data by asking people questions.\nsampling bias|When the sample does not represent the population, skewing the results.`),
+C('Data Cleaning & Preparation','Find missing values, duplicates, inconsistent formats and invalid records.',`\nmissing values|Empty entries that may be dropped, filled in or flagged.\nduplicate rows|Repeated records that can inflate counts and bias results.\noutliers|Values far from the rest that should be investigated, not removed automatically.\ndata types|Making sure columns are stored as the right type, such as dates as dates.\nnormalisation|Rescaling values to a common range so features are comparable.\nencoding|Converting categories to numbers, for example one-hot encoding.\nvalidation|Checking data against rules such as allowed ranges.\ndata leakage|When information from outside the training data, or from the future, sneaks into a model and inflates its score.`),
+C('Statistics & Probability','Use central tendency, spread, probability and distributions to describe data.',`\nmean|The sum of values divided by their count.\nmedian|The middle value when sorted; it resists outliers.\nmode|The most frequent value.\nrange|The difference between the maximum and minimum.\nvariance|The average squared distance from the mean.\nstandard deviation|The square root of variance; the typical spread around the mean.\nprobability|A number from 0 to 1 describing how likely an event is.\nnormal distribution|A symmetric bell-shaped distribution centred on the mean.`),
+C('Python for Data Analysis','Use NumPy and Pandas to inspect, filter, transform and summarise datasets.',`\nNumPy array|A fast, fixed-type, n-dimensional array for numerical work.\nPandas Series|A labelled one-dimensional column of data.\nDataFrame|A two-dimensional table of rows and labelled columns.\nread_csv|pd.read_csv loads a CSV file into a DataFrame.\nhead method|df.head() shows the first rows for a quick look.\nfiltering|Selecting rows by condition, for example df[df.age > 18].\ngroupby|Splits data into groups and applies an aggregate such as mean.\nmissing value handling|Use isna, dropna and fillna to find, remove or fill gaps.`),
+C('Data Visualisation','Choose charts and communicate patterns without misleading an audience.',`\nbar chart|Compares values across categories.\nline chart|Shows change over time.\nhistogram|Shows the distribution of one numerical variable using bins.\nscatter plot|Shows the relationship between two numerical variables.\nbox plot|Summarises the median, quartiles and outliers.\naxis labels|Titles and units that tell viewers what is plotted.\ncolour encoding|Using colour to represent a category or value, with accessible palettes.\ncorrelation|How strongly two variables move together; it does not prove causation.`),
+C('Machine Learning Basics','Understand features, labels, training, testing and common learning tasks.',`\nmachine learning|Algorithms that learn patterns from data instead of following hand-written rules.\nfeature|An input variable used to make a prediction.\nlabel|The target value the model is trying to predict.\nsupervised learning|Learning from examples that have labels.\nunsupervised learning|Finding structure in data without labels.\nclassification|Predicting a category, such as spam or not spam.\nregression|Predicting a continuous number, such as a house price.\nclustering|Grouping similar items without predefined labels.`),
+C('Model Evaluation & Ethics','Evaluate generalisation, recognise overfitting and consider fairness and privacy.',`\ntrain set|Data used to fit the model.\ntest set|Held-out data used once to estimate performance on new data.\nvalidation set|Data used to tune choices before the final test.\noverfitting|Memorising the training data so performance on new data is poor.\nunderfitting|A model too simple to capture the pattern, so it does poorly everywhere.\naccuracy|The share of predictions that are correct; misleading when classes are imbalanced.\nprecision and recall|Precision is the share of predicted positives that are right; recall is the share of real positives that were found.\nmodel fairness|Checking that a model does not treat groups unjustly.`)]},
+{id:'prompt',name:'Prompt Engineering',icon:'✧',desc:'Design clear instructions and evaluate AI outputs responsibly.',tip:'Treat prompting like explaining a task to a sharp new colleague who knows nothing about your day: give them context, tell them who it’s for, and say what "good" looks like.',practice:'Write one prompt for something you actually need to do today, then rewrite it twice using ideas from this lesson. Notice what changed in the answer.',courses:[
+C('Prompt Engineering Foundations','Understand prompts, instructions, context, goals and output expectations.',`\nprompt|The input text you give an AI model.\ninstruction|The specific action you want the model to take.\ncontext|Background information that helps the model respond appropriately.\ntask|What the model must accomplish, such as summarising or classifying.\nconstraints|Limits such as length, scope or style.\noutput format|The form of the answer, such as bullets, a table or JSON.\naudience|Who the answer is for, which shapes tone and depth.\niteration|Refining a prompt over several attempts based on the results.`),
+C('Clear Instruction Design','Write specific prompts with action verbs, scope and measurable requirements.',`\nspecificity|Precise details reduce guesswork and vague answers.\naction verb|Starting with verbs such as summarise, compare or list makes the task clear.\nscope|Defining what is in and out of the request.\nsuccess criteria|Measurable conditions that define a good answer.\nambiguity|Wording with more than one meaning, which leads to unwanted output.\ntone|The voice of the response, such as formal or friendly.\nlength constraint|A limit such as "under 100 words".\nnegative constraint|Stating what to avoid, best paired with what to do instead.`),
+C('Context & Role Prompting','Provide useful background, role framing, examples and source material.',`\nrole prompting|Asking the model to answer as a persona, such as a tutor.\nbackground context|Relevant facts supplied so the model need not guess.\naudience context|Telling the model who will read the output.\nfew-shot example|Showing a few input-output examples to set the pattern.\nzero-shot prompt|Asking without giving any examples.\nreference text|Source material supplied for the model to base its answer on.\ndelimiters|Markers such as triple quotes or XML tags that separate instructions from data.\ncontext window|The maximum amount of text a model can consider at once.`),
+C('Structured Outputs','Request predictable formats such as tables, JSON, schemas and step-by-step plans.',`\nJSON|A strict key-value text format that programs can parse.\nschema|A definition of the fields and types an output must have.\nkey-value pair|A field name paired with its value.\ntable output|Rows and columns for comparing items.\nstructured response|Output in a predictable, labelled layout.\nformat validation|Checking output against the required format before using it.\nenumeration|Limiting a field to a fixed set of allowed values.\noutput parser|Code that reads model output into usable data.`),
+C('Reasoning & Complex Tasks','Break large tasks into stages, verify assumptions and request concise explanations.',`\ntask decomposition|Splitting a big task into smaller steps.\nsubtask|One smaller piece of a larger task.\nplanning|Asking for an outline of steps before the final answer.\nassumption|A belief taken as true; ask the model to list its assumptions.\nchecklist|A list of requirements the answer must meet.\nverification|Checking claims or calculations against reliable sources.\nself-review|Asking the model to critique and fix its own draft.\nedge case|An unusual input that can break a solution.`),
+C('Prompting for Coding','Use prompts to generate, explain, review, test and debug code safely.',`\ncode generation|Asking the model to write code from requirements.\nlanguage and version|Stating, for example, Python 3.12 avoids incompatible code.\nrequirements|Clear inputs, outputs and behaviours the code must meet.\nreproducible bug|A minimal example that reliably shows the problem.\nerror message|The exact text of an error, which should be included when asking for debugging help.\ntest case|An input with an expected output used to check code.\ncode review|Asking for improvements in readability and correctness.\nsecurity review|Checking code for risks such as injection or exposed secrets.`),
+C('Evaluation & Iteration','Compare outputs with criteria, test variants and improve prompts systematically.',`\nevaluation rubric|Scored criteria for judging outputs consistently.\nquality criteria|Qualities such as accuracy, clarity and completeness.\nA/B test|Comparing two prompt versions on the same inputs.\nground truth|Known correct answers used as a benchmark.\nhallucination|A confident but false or invented model statement.\nfactuality check|Verifying claims against trusted sources.\nregression test|Re-running old test cases to make sure a change did not break them.\nprompt versioning|Tracking prompt changes so results can be compared.`),
+C('Responsible AI Workflows','Protect private data, check sources, reduce bias and keep human oversight.',`\nprivacy|Protecting personal information from exposure.\npersonal data|Information that identifies a person, such as a name or address.\ndata minimisation|Sharing only the data necessary for the task.\nbias|Systematic unfairness in outputs, often inherited from training data.\nsource verification|Confirming claims with original, reliable sources.\ncopyright awareness|Respecting ownership of text, images and code.\nhuman oversight|A person reviews important outputs before they are used.\nsafe use|Using AI in ways that avoid harm, such as not relying on it alone for medical or legal decisions.`)]},
+{id:'javascript',name:'JavaScript & Interactive Web',icon:'⚡',desc:'Make websites interactive with modern JavaScript.',tip:'Use console.log generously! Everyone does it. Seeing what a variable actually holds right now beats staring at code for ten minutes.',practice:'Build a small interactive button or counter in the Playground and watch your console logs appear below the preview.',courses:[
+C('JavaScript Foundations','Learn values, variables, operators and types.',`\nvariables|let and const store values for later use.\ndata types|Strings, numbers, booleans, null and undefined are common JavaScript values.\noperators|Operators calculate values and compare data.\ntemplate literals|Backticks allow interpolation with ${'${}'} syntax.`),
+C('Conditions & Loops','Control program flow with decisions and repetition.',`\nconditionals|if, else if and else choose which code runs.\ncomparison|=== checks equality without type coercion.\nfor loop|A for loop repeats while its condition remains true.\narray iteration|forEach runs a callback for each array item.`),
+C('Functions & Arrays','Create reusable logic and work with collections.',`\nfunction|A reusable block of code that can accept parameters.\nreturn|Sends a value back to the caller.\narray|An ordered collection of values.\nmap and filter|map transforms items; filter keeps matching items.`),
+C('DOM & Events','Update web pages in response to user actions.',`\nDOM|The Document Object Model represents a page as objects.\nquerySelector|Finds the first element matching a CSS selector.\nevent listener|Runs a function when an event such as click occurs.\ntextContent|Sets or reads an element's plain text safely.`)]},
+{id:'css',name:'CSS & Responsive Design',icon:'🎨',desc:'Design polished, accessible layouts for every screen.',tip:'When a layout won’t behave, slap a bright 1px red border on the element. Seeing the actual box solves half of CSS mysteries in seconds.',practice:'Try building a small two-card layout in the Playground using Flexbox or Grid, then resize your browser window to watch it adapt.',courses:[
+C('CSS Foundations','Style text, colours, borders and page elements.',`\nselector|Chooses which HTML elements a CSS rule styles.\ncascade|The browser resolves competing declarations using cascade rules.\nbox model|Content, padding, border and margin determine element size.\nspecificity|A selector weight used when declarations compete.`),
+C('Flexbox Layout','Align and distribute items in one dimension.',`\nflex container|display:flex makes direct children flex items.\njustify-content|Controls alignment along the main axis.\nalign-items|Controls alignment along the cross axis.\nflex-wrap|Allows items to wrap onto additional lines.`),
+C('CSS Grid','Build two-dimensional page layouts.',`\ngrid container|display:grid creates a grid formatting context.\ngrid-template-columns|Defines the grid's column tracks.\ngap|Sets spacing between grid rows and columns.\nfr unit|A fraction of available space in a grid container.`),
+C('Responsive & Accessible UI','Adapt interfaces to devices and user needs.',`\nmedia query|Applies styles when device or viewport conditions match.\nmobile first|Start with small-screen styles and enhance for larger screens.\nrem|A relative length based on the root font size.\nfocus-visible|Shows keyboard focus styling when appropriate.`)]},
+{id:'git',name:'Git, APIs & Developer Tools',icon:'🛠️',desc:'Learn practical tools used in everyday software projects.',tip:'Git feels intimidating at first—almost everyone mixes up branches or commits early on. Make a practice folder you don’t care about so you can experiment without fear.',practice:'Write down the 4 Git commands you’d run for a tiny imaginary change: creating a branch, staging a file, committing, and pushing.',courses:[
+C('Git Essentials','Track changes and collaborate safely.',`\nrepository|A project folder tracked by Git.\ncommit|A saved snapshot of staged changes.\nbranch|An independent line of development.\nmerge|Combines changes from different branches.`),
+C('GitHub Workflow','Share projects and review contributions.',`\nremote|A named connection to another repository.\npull request|A proposal to merge changes and discuss them.\nREADME|A project document explaining purpose and use.\nissue|A tracked task, bug or discussion.`),
+C('HTTP & REST APIs','Understand requests, responses and endpoints.',`\nHTTP|A protocol used for communication between clients and servers.\nGET|An HTTP method commonly used to retrieve data.\nPOST|An HTTP method commonly used to submit data.\nstatus code|A numeric response indicator such as 200 or 404.`),
+C('JSON & Fetch','Read structured data from web services.',`\nJSON|A text format for structured data exchange.\nfetch|A browser API for making network requests.\nresponse.json|Parses a response body as JSON.\nasync await|Syntax that makes promise-based code easier to read.`)]}
+];
+
+const videos=[
+['HTML full course','HTML structure, semantic elements and forms','HTML full course beginner freeCodeCamp'],
+['CSS responsive design','Selectors, box model, Flexbox and Grid','CSS full course responsive web design freeCodeCamp'],
+['JavaScript DOM','DOM selection, events and interaction','JavaScript DOM tutorial beginner'],
+['Python beginner course','Syntax, variables, conditions, loops and functions','Python full course beginner freeCodeCamp'],
+['Python projects','Files, modules, debugging and project structure','Python beginner projects tutorial'],
+['Data Science overview','The workflow from raw data to useful insights','data science full course beginner'],
+['Pandas and NumPy','Work with arrays and tabular datasets','Pandas NumPy full course beginner'],
+['Machine Learning basics','Features, labels, model training and evaluation','machine learning full course beginner StatQuest'],
+['Prompt Engineering guide','Clear prompts, context, examples and output formats','prompt engineering full course beginner'],
+['Advanced prompting','Evaluation, structured outputs and iterative refinement','advanced prompt engineering tutorial'],
+['Responsible AI','Privacy, bias, hallucinations and human review','responsible AI explained beginner']];
+
+const snippets={
+html:{lang:'html',code:'<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Demo</title></head>\n<body>\n  <main>\n    <h1>Welcome</h1>\n    <p>Edit this HTML and click Run HTML.</p>\n  </main>\n</body>\n</html>'},
+css:{lang:'html',code:'<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><style>\n  .wrap{display:flex;gap:12px;flex-wrap:wrap;font-family:sans-serif}\n  .box{flex:1 1 140px;padding:16px;border-radius:10px;background:#fff0d7;border:2px solid #25233a}\n</style></head>\n<body>\n  <div class="wrap"><div class="box">Box 1</div><div class="box">Box 2</div></div>\n</body>\n</html>'},
+javascript:{lang:'html',code:'<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"></head>\n<body>\n  <h2 id="msg">Click the button</h2>\n  <button id="btn">Greet</button>\n  <script>\n    const names = ["Mina", "Asha", "Sam"];\n    let i = 0;\n    document.getElementById("btn").addEventListener("click", () => {\n      const name = names[i++ % names.length];\n      document.getElementById("msg").textContent = `Hello, ${name}!`;\n      console.log("Greeted:", name);\n    });\n  <\/script>\n</body>\n</html>'},
+python:{lang:'py',code:'scores = [72, 88, 95, 64]\nfor i, s in enumerate(scores, 1):\n    grade = "Pass" if s >= 70 else "Review"\n    print(f"Attempt {i}: {s}% -> {grade}")'},
+ds:{lang:'py',code:'data = [12, 15, 14, 18, 21, 16]\nmean = sum(data) / len(data)\nsorted_data = sorted(data)\nmid = len(sorted_data) // 2\nmedian = (sorted_data[mid - 1] + sorted_data[mid]) / 2\nprint(f"Mean: {mean:.2f}, Median: {median:.2f}")'},
+prompt:{lang:'text',code:'Role: Act as a friendly Python tutor.\nTask: Explain why a list index error happens and how to fix it.\nAudience: A beginner who knows loops.\nConstraints: Under 120 words, include 1 short code example.'},
+git:{lang:'text',code:'git checkout -b feature/profile-card\ngit add index.html styles.css\ngit commit -m "Add responsive profile card"\ngit push -u origin feature/profile-card'}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const key=(t,c)=>t+'-'+c;
+const TOTAL=tracks.reduce((n,t)=>n+t.courses.length,0),CONCEPTS=tracks.reduce((n,t)=>n+t.courses.reduce((m,c)=>m+c.c.length,0),0);
+const pageNames={home:'Home',courses:'Courses',lesson:'Lesson Room',quiz:'Quick Check',flash:'Flashcards',videos:'Video Picks',studio:'Playground',challenges:'Mini-Challenges',certificates:'Milestone',progress:'Your Progress'};
+
+let currentTrack='html',currentCourse=0,quizItems=[],qi=0,score=0,answered=false,missed=[],deck=[],flipped=false;
+const initLast=ls.get('lcLast',null);if(initLast&&tracks.find(t=>t.id===initLast.t&&t.courses[initLast.c])){currentTrack=initLast.t;currentCourse=initLast.c}
+const getTrack=()=>tracks.find(t=>t.id===currentTrack)||tracks[0],getCourse=()=>getTrack().courses[currentCourse]||getTrack().courses[0];
+
+const DEFAULT_HTML=$('editor').value,DEFAULT_PY=$('pyEditor').value;
+
+function timeGreeting(){
+  const h=new Date().getHours();
+  if(h<12)return 'Good morning';
+  if(h<17)return 'Good afternoon';
+  return 'Good evening';
+}
+
+function saveLearnerName(val){
+  ls.set('lcLearnerName',val);
+  if($('homeName')&&$('homeName').value!==val)$('homeName').value=val;
+  if($('certName')&&$('certName').value!==val)$('certName').value=val;
+  updateGreeting();
+}
+
+function updateGreeting(){
+  const name=(ls.get('lcLearnerName','')||'').trim();
+  const hi=timeGreeting();
+  $('greetingEyebrow').textContent=name?`${hi}, ${name}`:hi;
+  $('heroTitle').textContent=ls.get('lcLast',null)
+    ?(name?`Good to see you again, ${name}.`:'Welcome back — ready to pick up where you left off?')
+    :'Ready to tinker with some code today?';
+}
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('[data-page]').forEach(b=>{const on=b.dataset.page===id;b.classList.toggle('active',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  $('crumb').textContent=pageNames[id]||id;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='progress')renderProgress();
+  if(id==='home')renderHome();
+  if(id==='certificates')renderCertificates();
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+function ensureCourse(){if(!$('lessonBody').dataset.ready)openCourse(currentTrack,currentCourse,true)}
+document.querySelector('[data-page=lesson]').addEventListener('click',ensureCourse);
+document.querySelector('[data-page=quiz]').addEventListener('click',()=>{if(!quizItems.length)startQuiz()});
+document.querySelector('[data-page=flash]').addEventListener('click',()=>{if(!deck.length&&!$('flashCard').dataset.done)startFlash()});
+
+function scores(){return ls.get('lcScores',{})}
+
+function renderHome(){
+  updateGreeting();
+  const savedName=ls.get('lcLearnerName','');
+  if($('homeName'))$('homeName').value=savedName;
+  const sc=scores(),vals=Object.values(sc),opened=ls.get('lcOpened',[]);
+  $('homeStats').innerHTML=[
+    ['Tracks to explore',tracks.length],
+    ['Lessons opened',opened.length+' / '+TOTAL],
+    ['Quizzes finished',vals.length+' / '+TOTAL],
+    ['Challenge XP',ls.get('lcChallengeXP',0)],
+    ['Average best score',vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)+'%':'—']
+  ].map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+  $('sideStats').textContent=`${tracks.length} tracks · ${TOTAL} short lessons · ${CONCEPTS} ideas to explore at your own pace.`;
+  $('contBtn').hidden=!ls.get('lcLast',null);
+  $('homeTracks').innerHTML=tracks.map(t=>{
+    const done=t.courses.filter((_,i)=>sc[key(t.id,i)]!==undefined).length;
+    return `<article class="card"><div class="ico" aria-hidden="true">${t.icon}</div><h3 style="margin-top:10px">${esc(t.name)}</h3><p class="muted" style="font-size:13.5px">${esc(t.desc)}</p><div class="prog" role="img" aria-label="${done} of ${t.courses.length} quizzes completed"><i style="width:${done/t.courses.length*100}%"></i></div><button class="btn light" onclick="selectTrack('${t.id}')">See ${t.courses.length} lessons (${done}/${t.courses.length} quizzed)</button></article>`;
+  }).join('');
+}
+
+function continueLast(){const l=ls.get('lcLast',null);if(l&&tracks.find(t=>t.id===l.t&&t.courses[l.c]))openCourse(l.t,l.c);else show('courses')}
+
+function renderTracks(){
+  $('trackList').innerHTML=tracks.map(t=>`<article class="track"><div class="tracktop"><div class="ico" aria-hidden="true">${t.icon}</div><div><h3>${esc(t.name)}</h3><small class="muted">${t.courses.length} lessons · ${t.courses.reduce((n,c)=>n+c.c.length,0)} key ideas</small></div></div><p>${esc(t.desc)}</p><button class="btn light" onclick="selectTrack('${t.id}')">Open lessons →</button></article>`).join('');
+}
+
+function selectTrack(id,noShow){
+  currentTrack=id;
+  const t=getTrack(),sc=scores();
+  $('unitArea').innerHTML=`<div class="head"><div><div class="eyebrow">${esc(t.name)}</div><h2>${t.courses.length} bite-sized lessons</h2><p>Each lesson gives you the core ideas, a quick check-in quiz, and flashcards.</p></div></div><div class="units">${t.courses.map((c,i)=>{
+    const s=sc[key(id,i)];
+    return `<article class="unit"><small>Lesson ${String(i+1).padStart(2,'0')}</small>${s!==undefined?`<span class="badge">Best ${s}%</span>`:''}<h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><div class="unit-actions"><button class="btn" onclick="openCourse('${id}',${i})">Read lesson</button><button class="btn light" onclick="openCourse('${id}',${i},true);startQuiz()">Quiz</button><button class="btn light" onclick="openCourse('${id}',${i},true);startFlash()">Cards</button></div></article>`;
+  }).join('')}</div>`;
+  if(!noShow)show('courses');
+}
+
+function searchConcepts(){
+  const q=$('conceptSearch').value.trim().toLowerCase(),box=$('searchResults');
+  if(q.length<2){box.innerHTML='';return}
+  const hits=[];
+  tracks.forEach(t=>t.courses.forEach((c,ci)=>c.c.forEach(x=>{
+    if(x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)||c.n.toLowerCase().includes(q))
+      hits.push({t:t.id,tn:t.name,ci,cn:c.n,term:x[0],def:x[1]});
+  })));
+  if(!hits.length){box.innerHTML='<p class="muted" style="font-size:13px;margin:4px 0 0">Nothing matched that—try a simpler keyword like "loop" or "flex".</p>';return}
+  box.innerHTML=hits.slice(0,8).map(h=>`<div class="search-hit"><div><b>${esc(h.term)}</b> <span class="muted">(${esc(h.tn)} · ${esc(h.cn)})</span><div class="muted" style="font-size:12.5px">${esc(h.def)}</div></div><button class="btn light" onclick="openCourse('${h.t}',${h.ci})">Open</button></div>`).join('');
+}
+
+function loadTrackSnippet(id){
+  const sn=snippets[id];
+  if(!sn)return;
+  if(sn.lang==='html'){ $('editor').value=sn.code; show('studio'); runCode(); }
+  else if(sn.lang==='py'){ $('pyEditor').value=sn.code; show('studio'); }
+}
+
+function saveCourseNote(k,val){
+  if(val.trim())ls.set('lcNote-'+k,val);
+  else ls.del('lcNote-'+k);
+  const st=$('noteStatus');
+  if(st)st.textContent='Saved in this browser';
+}
+
+function openCourse(t,c,quiet){
+  currentTrack=t;currentCourse=c;
+  const tr=getTrack(),course=getCourse(),k=key(t,c);
+  ls.set('lcLast',{t,c});
+  $('lessonTitle').textContent=course.n;
+  $('lessonSub').textContent=`${tr.name} · Lesson ${c+1} of ${tr.courses.length}`;
+  $('lessonBody').dataset.ready=1;
+  const sn=snippets[tr.id];
+  const snHtml=sn?`<h3>See it in action</h3><pre class="code-snippet">${esc(sn.code)}</pre>${sn.lang!=='text'?`<button class="btn light" style="margin-bottom:10px" onclick="loadTrackSnippet('${tr.id}')">Open this in the Playground →</button>`:''}`:'';
+  const savedNote=ls.get('lcNote-'+k,'');
+  $('lessonBody').innerHTML=`<div class="eyebrow">What this lesson covers</div><h2>${esc(course.n)}</h2><p>${esc(course.d)}</p><div class="mentor-note"><b>A quick note:</b> ${esc(tr.tip)}</div><div class="lessonbox"><b style="display:block;padding-top:10px">Ideas worth knowing (${course.c.length})</b>${course.c.map(x=>`<div class="concept"><b>${esc(x[0])}</b> — ${esc(x[1])}</div>`).join('')}</div>${snHtml}<h3>Try it yourself</h3><p>${esc(tr.practice)}</p><div style="margin-top:16px"><label for="courseNote"><b>Your margin notes</b> <span class="muted" style="font-weight:400;font-size:12.5px">(jot down anything in your own words — <span id="noteStatus">${savedNote?'saved in this browser':'only you see this'}</span>)</span></label><textarea id="courseNote" class="notes-box" placeholder="e.g. 'Remember: padding is inside the border, margin is outside'…"></textarea></div>`;
+  const noteEl=$('courseNote');
+  if(noteEl){noteEl.value=savedNote;noteEl.addEventListener('input',()=>saveCourseNote(k,noteEl.value))}
+  const o=ls.get('lcOpened',[]);
+  if(!o.includes(k)){o.push(k);ls.set('lcOpened',o)}
+  if(!quiet)show('lesson');
+}
+
+function makeItems(){
+  const cs=getCourse().c,out=[];
+  cs.forEach((x,i)=>{
+    const others=cs.filter((_,j)=>j!==i);
+    const d=shuffle(others).slice(0,3).map(o=>o[1]);
+    const o1=shuffle([x[1],...d]);
+    out.push({q:`In plain terms, what is “${x[0]}”?`,opts:o1,correct:o1.indexOf(x[1]),explain:`${x[0]}: ${x[1]}`});
+    const t=shuffle(others).slice(0,3).map(o=>o[0]);
+    const o2=shuffle([x[0],...t]);
+    out.push({q:`Which idea matches this description? “${x[1]}”`,opts:o2,correct:o2.indexOf(x[0]),explain:`${x[0]}: ${x[1]}`});
+  });
+  return shuffle(out);
+}
+function startQuiz(items){
+  quizItems=Array.isArray(items)?items:makeItems();
+  qi=0;score=0;missed=[];
+  $('quizTitle').textContent=getCourse().n+(Array.isArray(items)?' — Retry':' — Quick Check');
+  const b=scores()[key(currentTrack,currentCourse)];
+  $('quizBest').textContent='Best: '+(b===undefined?'—':b+'%');
+  renderQ();show('quiz');
+}
+function renderQ(){
+  answered=false;
+  const q=quizItems[qi],n=quizItems.length;
+  $('qProgress').textContent=`Question ${qi+1} of ${n}`;
+  $('qScore').textContent='Got right so far: '+score;
+  $('qBar').style.width=(qi/n*100)+'%';
+  $('qText').textContent=q.q;
+  $('feedback').textContent='Pick whichever sounds closest.';
+  $('nextBtn').disabled=true;
+  $('nextBtn').textContent=qi===n-1?'See how you did':'Next →';
+  $('answers').innerHTML=q.opts.map((x,i)=>`<button class="answer" onclick="answerQ(${i})"><b>${i+1}.</b> ${esc(x)}</button>`).join('');
+}
+const goodReplies=['Spot on! ','Nice catch. ','Right on the money. ','You got it. '];
+const missReplies=['Close, not quite — ','Tricky one! Here’s the difference: ','Almost — ','Good to know for next time: '];
+function answerQ(i){
+  if(answered)return;answered=true;
+  const q=quizItems[qi];
+  document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');if(j===i&&i!==q.correct)b.classList.add('wrong')});
+  if(i===q.correct)score++;else missed.push(q);
+  $('qScore').textContent='Got right so far: '+score;
+  const prefix=i===q.correct?goodReplies[qi%goodReplies.length]:missReplies[qi%missReplies.length];
+  $('feedback').textContent=(i===q.correct?'✓ ':'✗ ')+prefix+q.explain;
+  $('nextBtn').disabled=false;
+}
+function nextQuestion(){
+  if(!answered)return;
+  if(qi<quizItems.length-1){qi++;renderQ();return}
+  const n=quizItems.length,pct=Math.round(score/n*100),k=key(currentTrack,currentCourse),sc=scores(),isRetry=$('quizTitle').textContent.endsWith('Retry');
+  if(!isRetry){sc[k]=Math.max(sc[k]||0,pct);ls.set('lcScores',sc);ls.set('lcAttempts',(ls.get('lcAttempts',0))+1)}
+  $('qBar').style.width='100%';
+  $('qText').textContent=`${isRetry?'Retry':'Check-in'} finished: ${score} out of ${n} (${pct}%).`;
+  $('answers').innerHTML=missed.length?`<button class="btn" onclick="startQuiz(missedCopy())">Have another go at the ${missed.length} you missed</button>`:'';
+  $('feedback').textContent=missed.length
+    ?'No stress on the misses—giving them one quick retry right now makes them stick twice as fast.'
+    :'Clean sweep! Feel free to flip through the flashcards or jump into the next lesson.';
+  $('nextBtn').disabled=true;$('nextBtn').textContent='All done';
+  $('quizBest').textContent='Best: '+(sc[k]===undefined?'—':sc[k]+'%');
+  renderHome();
+}
+const missedCopy=()=>shuffle(missed.map(q=>{const c=q.opts[q.correct],o=shuffle(q.opts);return {...q,opts:o,correct:o.indexOf(c)}}));
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('active')&&!answered&&/^[1-4]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    const b=document.querySelectorAll('.answer')[+e.key-1];if(b)b.click();
+  }else if($('quiz').classList.contains('active')&&answered&&e.key==='Enter'&&!$('nextBtn').disabled&&document.activeElement.tagName!=='BUTTON'){
+    nextQuestion();
+  }
+});
+
+const knownKey=()=>'lcKnown-'+key(currentTrack,currentCourse);
+function startFlash(){
+  const known=ls.get(knownKey(),[]),cs=getCourse().c;
+  let d=cs.filter(x=>!known.includes(x[0]));if(!d.length)d=cs.slice();
+  deck=shuffle(d);flipped=false;$('flashCard').dataset.done='';
+  $('flashTitle').textContent=getCourse().n+' — Flashcards';
+  renderFlash();show('flash');
+}
+function renderFlash(){
+  const known=ls.get(knownKey(),[]),total=getCourse().c.length;
+  $('knownInfo').textContent=`Marked as known: ${known.length} of ${total}.`;
+  if(!deck.length){
+    $('flashCard').dataset.done=1;
+    $('flashCard').innerHTML=`Nice work — you made it through the stack 🎉<small>Head back to the lesson anytime, or try a quick quiz.</small>`;
+    $('flashCount').textContent='All done';$('againBtn').disabled=$('gotBtn').disabled=true;return;
+  }
+  const x=deck[0];
+  $('flashCount').textContent=`${deck.length} left`;
+  $('againBtn').disabled=$('gotBtn').disabled=false;
+  $('flashCard').innerHTML=(flipped?esc(x[1]):`How would you explain “${esc(x[0])}”?`)+`<small>${flipped?'Answer · tap to flip back':'Tap the card to see the answer'}</small>`;
+}
+function flipFlash(){if(!deck.length)return;flipped=!flipped;renderFlash()}
+function rate(ok){if(!deck.length)return;const c=deck.shift();if(ok){const k=ls.get(knownKey(),[]);if(!k.includes(c[0])){k.push(c[0]);ls.set(knownKey(),k)}}else deck.push(c);flipped=false;renderFlash()}
+function resetKnown(){ls.del(knownKey());startFlash()}
+
+$('videoList').innerHTML=videos.map(v=>`<article class="card video"><div class="thumb" aria-hidden="true">▶</div><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[2])}">Search on YouTube ↗</a></article>`).join('');
+
+let studioToken='';
+function injectConsoleHook(html,token){
+  const hook=`<script>(function(){const T=${JSON.stringify(token)};const send=(lvl,args)=>parent.postMessage({type:'lc-console',token:T,lvl,text:args.map(a=>{if(typeof a==='string')return a;try{return JSON.stringify(a)}catch(e){return String(a)}}).join(' ')},'*');['log','warn','error'].forEach(k=>{const orig=console[k];console[k]=function(...a){send(k,a);return orig.apply(console,a)}});window.addEventListener('error',e=>send('error',[e.message+(e.lineno?' (line '+e.lineno+')':'')]));window.addEventListener('unhandledrejection',e=>send('error',['Unhandled rejection: '+e.reason]))})();<\/script>`;
+  if(/<head\b[^>]*>/i.test(html))return html.replace(/<head\b[^>]*>/i,m=>m+hook);
+  if(/<html\b[^>]*>/i.test(html))return html.replace(/<html\b[^>]*>/i,m=>m+hook);
+  if(/<!doctype\b[^>]*>/i.test(html))return html.replace(/<!doctype\b[^>]*>/i,m=>m+hook);
+  return hook+html;
+}
+window.addEventListener('message',e=>{
+  if(!e.data||e.data.type!=='lc-console'||e.data.token!==studioToken)return;
+  const con=$('htmlConsole');
+  if(con.textContent==='(console logs and JS errors will show up here)'||con.textContent==='(console cleared)')con.textContent='';
+  const line=document.createElement('div');
+  if(e.data.lvl==='error')line.className='log-err';
+  if(e.data.lvl==='warn')line.className='log-warn';
+  line.textContent=`[${e.data.lvl}] ${e.data.text}`;
+  con.appendChild(line);
+  con.scrollTop=con.scrollHeight;
+});
+function runCode(){
+  studioToken='st_'+Math.random().toString(36).slice(2);
+  $('htmlConsole').textContent='(console logs and JS errors will show up here)';
+  $('preview').srcdoc=injectConsoleHook($('editor').value,studioToken);
+  $('codeStatus').textContent='Updated the live preview.';
+}
+function resetStudioHtml(){$('editor').value=DEFAULT_HTML;runCode()}
+function resetStudioPy(){$('pyEditor').value=DEFAULT_PY;$('pyOut').textContent='Back to the starter code. Hit Run Python whenever you’re ready.'}
+
+function checkCode(){
+  const s=$('editor').value.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style)[\s\S]*?<\/\1>/gi,m=>m.slice(0,m.indexOf('>')+1)+'</'+m.match(/^<(\w+)/)[1]+'>');
+  const voids=['br','hr','img','input','meta','link','area','base','embed','source','track','col','wbr','!doctype'],optional=['p','li','dt','dd','tr','td','th','option','thead','tbody','tfoot'],stack=[],bad=[];
+  for(const t of s.match(/<\/?[a-z!][a-z0-9]*\b[^>]*>/gi)||[]){
+    const m=t.match(/^<(\/)?([a-z0-9!]+)/i),tag=m[2].toLowerCase();
+    if(voids.includes(tag)||/\/>$/.test(t))continue;
+    if(m[1]){const idx=stack.lastIndexOf(tag);if(idx<0){bad.push('unexpected </'+tag+'>');continue}const skipped=stack.splice(idx).slice(1);skipped.forEach(x=>{if(!optional.includes(x))bad.push('<'+x+'> wasn’t closed before </'+tag+'>')})}
+    else stack.push(tag);
+  }
+  const open=stack.filter(x=>!optional.includes(x)).map(x=>'unclosed <'+x+'>');const all=[...bad,...open];
+  $('codeStatus').textContent=all.length?'Heads up — found possible tag issues: '+all.join(', '):'Tags look tidy! (Note: this only checks HTML pairing, not CSS or JS typos.)';
+}
+
+document.querySelectorAll('.editor,.challenge-editor').forEach(el=>{
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){el.blur();return}
+    if(e.key==='Tab'){
+      e.preventDefault();
+      const s=el.selectionStart,end=el.selectionEnd;
+      el.value=el.value.slice(0,s)+'  '+el.value.slice(end);
+      el.selectionStart=el.selectionEnd=s+2;
+    }
+  });
+});
+
+function runInSandbox(srcdoc,payload,timeoutMs=2500){
+  return new Promise((resolve,reject)=>{
+    const frame=document.createElement('iframe');
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.style.display='none';
+    const token='chk_'+Math.random().toString(36).slice(2);
+    let done=false;
+    const cleanup=()=>{window.removeEventListener('message',onMsg);clearTimeout(timer);frame.remove()};
+    const timer=setTimeout(()=>{if(done)return;done=true;cleanup();reject(new Error('Took too long to finish — check for an infinite loop.'))},timeoutMs);
+    function onMsg(e){
+      if(!e.data||e.data.token!==token)return;
+      done=true;cleanup();
+      if(e.data.error)reject(new Error(e.data.error));else resolve(e.data.results);
+    }
+    window.addEventListener('message',onMsg);
+    frame.onload=()=>frame.contentWindow.postMessage({token,...payload},'*');
+    frame.srcdoc=srcdoc.replace(/__TOKEN__/g,token);
+    document.body.appendChild(frame);
+  });
+}
+
+const cssSandboxDoc=`<!doctype html><html><head><style id="u"></style></head><body><div class="card">Sample card</div><script>
+window.addEventListener('message',e=>{
+  if(!e.data||e.data.token!=='__TOKEN__')return;
+  try{
+    const st=document.getElementById('u');
+    st.textContent=e.data.code;
+    const card=document.querySelector('.card');
+    const cs=getComputedStyle(card);
+    const rules=[...(st.sheet?st.sheet.cssRules:[])];
+    const hasWidth=cs.maxWidth!=='none'||rules.some(r=>r.style&&(r.style.width||r.style.maxWidth));
+    const hasMedia=rules.some(r=>r.type===CSSRule.MEDIA_RULE&&r.cssRules&&r.cssRules.length>0);
+    parent.postMessage({token:'__TOKEN__',results:[
+      ['Sets inner spacing (padding)',parseFloat(cs.paddingTop)>0||parseFloat(cs.paddingLeft)>0],
+      ['Rounds the corners (border-radius)',parseFloat(cs.borderTopLeftRadius)>0],
+      ['Constrains width (width or max-width)',hasWidth],
+      ['Includes a non-empty @media rule',hasMedia]
+    ]},'*');
+  }catch(err){parent.postMessage({token:'__TOKEN__',error:String(err.message||err)},'*')}
+});
+<\/script></body></html>`;
+
+const jsGreetDoc=`<!doctype html><html><body><script>
+window.addEventListener('message',e=>{
+  if(!e.data||e.data.token!=='__TOKEN__')return;
+  const out=[];
+  try{
+    const fn=new Function(e.data.code+';return typeof greet==="function"?greet:null;');
+    const greet=fn();
+    out.push(['Syntax is valid',true]);
+    out.push(['Defines a greet function',typeof greet==='function']);
+    out.push(['greet("Mina") returns "Hello, Mina!"',typeof greet==='function'&&greet('Mina')==='Hello, Mina!']);
+    out.push(['greet("Alex") returns "Hello, Alex!"',typeof greet==='function'&&greet('Alex')==='Hello, Alex!']);
+  }catch(err){
+    out.push(['Syntax is valid ('+err.message+')',false]);
+    out.push(['Defines a greet function',false]);
+    out.push(['greet("Mina") returns "Hello, Mina!"',false]);
+    out.push(['greet("Alex") returns "Hello, Alex!"',false]);
+  }
+  parent.postMessage({token:'__TOKEN__',results:out},'*');
+});
+<\/script></body></html>`;
+
+const jsFilterDoc=`<!doctype html><html><body><script>
+window.addEventListener('message',e=>{
+  if(!e.data||e.data.token!=='__TOKEN__')return;
+  const eq=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+  const out=[];
+  try{
+    const fn=new Function(e.data.code+';return typeof passingScores==="function"?passingScores:null;');
+    const passingScores=fn();
+    out.push(['Syntax is valid',true]);
+    out.push(['Defines passingScores function',typeof passingScores==='function']);
+    out.push(['passingScores([30, 50, 85, 49]) returns [50, 85]',typeof passingScores==='function'&&eq(passingScores([30,50,85,49]),[50,85])]);
+    out.push(['passingScores([10, 20]) returns []',typeof passingScores==='function'&&eq(passingScores([10,20]),[])]);
+  }catch(err){
+    out.push(['Syntax is valid ('+err.message+')',false]);
+    out.push(['Defines passingScores function',false]);
+    out.push(['passingScores([30, 50, 85, 49]) returns [50, 85]',false]);
+    out.push(['passingScores([10, 20]) returns []',false]);
+  }
+  parent.postMessage({token:'__TOKEN__',results:out},'*');
+});
+<\/script></body></html>`;
+
+let pyodide=null;
+async function ensurePyodide(statusEl){
+  if(pyodide)return pyodide;
+  if(statusEl)statusEl.textContent='Grabbing Python engine (one-time download)…';
+  await new Promise((res,rej)=>{
+    if(window.loadPyodide)return res();
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    s.onload=res;
+    s.onerror=()=>rej(new Error('Couldn’t load Python right now — double-check your internet connection.'));
+    document.head.appendChild(s);
+  });
+  pyodide=await loadPyodide();
+  return pyodide;
+}
+
+async function runPythonTests(userCode,testScript){
+  await ensurePyodide($('challengeFeedback'));
+  pyodide.globals.set('_lc_user_code',userCode);
+  pyodide.globals.set('_lc_test_script',testScript);
+  const raw=await pyodide.runPythonAsync(`
+import json
+_ns = {}
+_err = None
+try:
+    exec(_lc_user_code, _ns)
+except Exception as _e:
+    _err = f"{type(_e).__name__}: {_e}"
+_results = []
+if _err:
+    _results.append([f"Syntax/Runtime valid ({_err})", False])
+else:
+    _results.append(["Syntax/Runtime valid", True])
+    exec(_lc_test_script, _ns)
+    _results.extend(_ns.get("_out", []))
+json.dumps(_results)
+`);
+  return JSON.parse(raw);
+}
+
+const challengeBank=[
+{id:'html-card',name:'Build a profile card',lang:'HTML',level:'LEVEL 1 · HTML',
+  brief:'Create a semantic profile card wrapped in <article> or <section>, containing a heading (<h1>–<h6>), a <p>, and an <a href="..."> link.',
+  hint:'Example structure: <article><h2>Name</h2><p>Bio</p><a href="https://example.com">Portfolio</a></article>.',
+  starter:'<div class="profile">\n  <!-- Replace or wrap with <article> or <section>, then add heading, <p>, and <a href="..."> -->\n</div>',
+  async run(code){
+    const doc=new DOMParser().parseFromString(code,'text/html');
+    const sec=doc.querySelector('article,section');
+    const h=doc.querySelector('h1,h2,h3,h4,h5,h6');
+    const p=doc.querySelector('p');
+    const a=doc.querySelector('a[href]');
+    return [
+      ['Contains a non-empty heading (h1–h6)',!!(h&&h.textContent.trim())],
+      ['Contains a non-empty paragraph (<p>)',!!(p&&p.textContent.trim())],
+      ['Contains a link (<a href="...">) with text',!!(a&&a.getAttribute('href').trim()&&a.textContent.trim())],
+      ['Uses semantic <article> or <section>',!!sec]
+    ];
+  }
+},
+{id:'css-card',name:'Style a responsive card',lang:'CSS',level:'LEVEL 2 · CSS',
+  brief:'Style .card with inner padding, rounded corners (border-radius), a width/max-width constraint, and a non-empty @media query.',
+  hint:'Inside .card { ... } add padding, border-radius, and max-width, then add @media (max-width: 600px) { .card { width: 100%; } }.',
+  starter:'.card {\n  /* Add padding, border-radius, and max-width */\n}\n\n/* Add a @media query below */',
+  run:code=>runInSandbox(cssSandboxDoc,{code})
+},
+{id:'js-function',name:'Write a greeting function',lang:'JavaScript',level:'LEVEL 3 · JAVASCRIPT',
+  brief:'Create a function named greet(name) that returns "Hello, <name>!" (e.g. greet("Mina") returns "Hello, Mina!").',
+  hint:'Use return `Hello, ${name}!`; inside function greet(name) { ... }.',
+  starter:'function greet(name) {\n  // Return "Hello, <name>!"\n}',
+  run:code=>runInSandbox(jsGreetDoc,{code})
+},
+{id:'js-filter',name:'Filter passing scores',lang:'JavaScript',level:'LEVEL 4 · JAVASCRIPT',
+  brief:'Write a function passingScores(scores) that returns an array of scores that are 50 or higher.',
+  hint:'Try return scores.filter(s => s >= 50);.',
+  starter:'function passingScores(scores) {\n  // Return only numbers >= 50\n}',
+  run:code=>runInSandbox(jsFilterDoc,{code})
+},
+{id:'py-even',name:'Filter even numbers',lang:'Python',level:'LEVEL 5 · PYTHON',
+  brief:'Write a function even_numbers(numbers) that returns a list containing only the even integers from numbers.',
+  hint:'Use a list comprehension: return [n for n in numbers if n % 2 == 0].',
+  starter:'def even_numbers(numbers):\n    # Return a list of even numbers\n    pass',
+  run:code=>runPythonTests(code,`
+_out = []
+_fn = locals().get("even_numbers")
+_out.append(["Defines even_numbers function", callable(_fn)])
+try:
+    _out.append(["even_numbers([1, 2, 3, 4, 5, 6]) == [2, 4, 6]", callable(_fn) and _fn([1,2,3,4,5,6]) == [2,4,6]])
+    _out.append(["even_numbers([0, -2, 7]) == [0, -2]", callable(_fn) and _fn([0,-2,7]) == [0,-2]])
+except Exception as _e:
+    _out.append([f"Test failed ({_e})", False])
+`)
+},
+{id:'py-mean',name:'Calculate safe average',lang:'Python',level:'LEVEL 6 · DATA SCIENCE',
+  brief:'Write a function average(nums) that returns the arithmetic mean of nums, or 0 if nums is empty.',
+  hint:'Check if not nums: return 0 first, then return sum(nums) / len(nums).',
+  starter:'def average(nums):\n    # Return the mean, or 0 when nums is empty\n    pass',
+  run:code=>runPythonTests(code,`
+_out = []
+_fn = locals().get("average")
+_out.append(["Defines average function", callable(_fn)])
+try:
+    _out.append(["average([10, 20, 30]) == 20", callable(_fn) and _fn([10,20,30]) == 20])
+    _out.append(["average([1, 2]) == 1.5 and average([]) == 0", callable(_fn) and abs(_fn([1,2]) - 1.5) < 1e-9 and _fn([]) == 0])
+except Exception as _e:
+    _out.append([f"Test failed ({_e})", False])
+`)
+}
+];
+
+let activeChallenge=challengeBank[0],challengeDone=ls.get('lcChallengeDone',{}),challengeXP=ls.get('lcChallengeXP',0);
+function initChallenges(){
+  $('challengePick').innerHTML=challengeBank.map(c=>`<option value="${c.id}">${c.level} — ${c.name}</option>`).join('');
+  loadChallenge();
+}
+function loadChallenge(){
+  activeChallenge=challengeBank.find(c=>c.id===$('challengePick').value)||challengeBank[0];
+  $('challengeName').textContent=activeChallenge.name;
+  $('challengeBrief').textContent=activeChallenge.brief;
+  $('challengeHint').textContent='Hint: '+activeChallenge.hint;
+  $('challengeLevel').textContent=activeChallenge.level;
+  $('challengeEditorTitle').textContent=activeChallenge.lang+' workspace';
+  $('challengeEditor').value=activeChallenge.starter;
+  $('challengeFeedback').className='challenge-result';
+  $('challengeFeedback').textContent='Give it a shot! Hit "Check my code" whenever you want feedback.';
+  $('challengeScore').textContent=challengeDone[activeChallenge.id]?'Solved ✓':'—';
+  updateChallengeStats();
+}
+function resetChallenge(){
+  $('challengeEditor').value=activeChallenge.starter;
+  $('challengeFeedback').className='challenge-result';
+  $('challengeFeedback').textContent='Starter code is back. Fresh slate!';
+}
+function showHint(){
+  $('challengeFeedback').className='challenge-result';
+  $('challengeFeedback').textContent='Here’s a nudge: '+activeChallenge.hint;
+}
+async function checkChallenge(){
+  const btn=$('challengeRunBtn'),fb=$('challengeFeedback');
+  btn.disabled=true;fb.className='challenge-result';fb.textContent='Checking your code…';
+  try{
+    const results=await activeChallenge.run($('challengeEditor').value);
+    const total=results.length,passed=results.filter(x=>x[1]).length;
+    const allOk=passed===total;
+    fb.className='challenge-result '+(allOk?'good':'bad');
+    fb.textContent=`${passed} of ${total} checks passed\n`+results.map(([n,ok])=>(ok?'✓ ':'✗ ')+n).join('\n')+(allOk?'\n\nNailed it! +50 XP added to your total.':'\n\nAlmost there — look at the checks marked ✗ and tweak your code.');
+    $('challengeScore').textContent=`${passed} / ${total}`;
+    if(allOk&&!challengeDone[activeChallenge.id]){
+      challengeDone[activeChallenge.id]=true;challengeXP+=50;
+      ls.set('lcChallengeDone',challengeDone);ls.set('lcChallengeXP',challengeXP);
+    }
+    updateChallengeStats();
+  }catch(err){
+    fb.className='challenge-result bad';
+    fb.textContent=String(err.message||err);
+  }finally{
+    btn.disabled=false;
+  }
+}
+function updateChallengeStats(){
+  const done=challengeBank.filter(c=>challengeDone[c.id]).length;
+  $('challengeProgress').textContent=`${done} of ${challengeBank.length} challenges solved · ${challengeXP} XP`;
+  $('challengeBar').style.width=(done/challengeBank.length*100)+'%';
+}
+
+function allTracksCertified(){const sc=scores();return tracks.every(t=>t.courses.every((_,i)=>sc[key(t.id,i)]!==undefined&&sc[key(t.id,i)]>=80))}
+function renderCertificates(){
+  $('certName').value=ls.get('lcLearnerName','');
+  const ok=allTracksCertified();
+  const sc=scores(),passedCount=tracks.reduce((n,t)=>n+t.courses.filter((_,i)=>(sc[key(t.id,i)]||0)>=80).length,0);
+  $('certificateList').innerHTML=`<div class="concept"><b>LogiCode Mastery Certificate</b><p class="muted" style="font-size:13px">${ok?'Every single course quiz passed at 80% or higher—you earned this!':`Currently at ${passedCount} of ${TOTAL} quizzes passed with 80%+. Keep chipping away at them and this unlocks automatically.`}</p><button class="btn ${ok?'':'light'}" ${ok?'':'disabled'} onclick="issueCertificate()">${ok?'Open your certificate':'Still locked ('+passedCount+'/'+TOTAL+')'}</button></div>`;
+}
+function issueCertificate(){
+  if(!allTracksCertified())return;
+  const name=($('certName').value||'').trim()||'LogiCode Learner';
+  saveLearnerName(name);
+  $('certificatePreview').innerHTML=`<div class="cert-paper"><div class="retro-tag">LOGICODE · PERSONAL MILESTONE</div><div class="seal">🏆</div><p class="eyebrow">CERTIFICATE OF COMPLETION</p><h2>${esc(name)}</h2><p>stuck with it and finished every single track in</p><h2>LogiCode Mastery</h2><p>Scoring at least 80% across all ${TOTAL} course quizzes in Web Foundations, Python, Data Science, Prompt Engineering, JavaScript, CSS, and Git.</p><p style="margin-top:28px">Completed on ${new Date().toLocaleDateString()}</p><p class="muted" style="font-size:11.5px">Recorded locally by LogiCode · Personal learning keepsake</p><button class="btn cert-print-btn" onclick="window.print()">Print or save as PDF</button></div>`;
+}
+
+async function runPy(){
+  const out=$('pyOut'),btn=$('pyRun');btn.disabled=true;
+  try{
+    await ensurePyodide(out);
+    let buf='';
+    pyodide.setStdout({batched:l=>buf+=l+'\n'});
+    pyodide.setStderr({batched:l=>buf+=l+'\n'});
+    await pyodide.runPythonAsync($('pyEditor').value);
+    out.textContent=buf||'(ran cleanly, nothing printed)';
+  }catch(e){out.textContent=String(e.message||e)}
+  finally{btn.disabled=false}
+}
+
+function renderProgress(){
+  const o=ls.get('lcOpened',[]),sc=scores(),vals=Object.values(sc);
+  $('progStats').innerHTML=[
+    ['Lessons opened',o.length+' / '+TOTAL],
+    ['Quiz tries',ls.get('lcAttempts',0)],
+    ['Highest quiz score',vals.length?Math.max(...vals)+'%':'—'],
+    ['Quizzes finished',vals.length+' / '+TOTAL],
+    ['Challenge XP',ls.get('lcChallengeXP',0)]
+  ].map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+  $('trackProg').innerHTML=tracks.map(t=>{
+    const d=t.courses.filter((_,i)=>sc[key(t.id,i)]!==undefined).length;
+    return `<div>${t.icon} <b>${esc(t.name)}</b> <span class="muted">${d}/${t.courses.length} quizzed</span><div class="prog"><i style="width:${d/t.courses.length*100}%"></i></div></div>`;
+  }).join('');
+  $('scoreTable').innerHTML=vals.length?`<table><thead><tr><th>Lesson</th><th>Best score</th></tr></thead><tbody>${Object.entries(sc).map(([k,v])=>{const [t,c]=k.split('-'),tr=tracks.find(x=>x.id===t);return tr&&tr.courses[+c]?`<tr><td>${esc(tr.courses[+c].n)}</td><td>${v}%</td></tr>`:''}).join('')}</tbody></table>`:'Take a quiz whenever you’re ready—your scores will appear here.';
+}
+
+function exportProgress(){
+  const data={};
+  Object.keys(localStorage).filter(k=>k.startsWith('lc')).forEach(k=>{try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='logicode-progress-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importProgress(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('That file doesn’t look like a LogiCode backup.');
+      Object.entries(data).forEach(([k,v])=>{if(k.startsWith('lc'))ls.set(k,v)});
+      challengeDone=ls.get('lcChallengeDone',{});
+      challengeXP=ls.get('lcChallengeXP',0);
+      renderProgress();renderHome();selectTrack(currentTrack,true);updateChallengeStats();renderCertificates();
+      alert('Welcome back — your progress has been restored!');
+    }catch(e){alert('Couldn’t read that backup: '+e.message)}
+    ev.target.value='';
+  };
+  r.readAsText(f);
+}
+
+function resetProgress(){
+  if(!confirm('Clear all your saved progress, notes, quiz scores, XP, and flashcards from this browser?'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('lc')).forEach(k=>localStorage.removeItem(k));
+  challengeDone={};challengeXP=0;quizItems=[];deck=[];
+  $('certificatePreview').innerHTML='';
+  if($('homeName'))$('homeName').value='';
+  if($('certName'))$('certName').value='';
+  $('lessonBody').dataset.ready='';
+  renderProgress();renderHome();selectTrack(currentTrack,true);loadChallenge();renderCertificates();
+}
+
+renderTracks();
+selectTrack(currentTrack,true);
+initChallenges();
+show('home');
+runCode();
+</script>
+</body>
+</html>
